@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = incoming.get("x-forwarded-host") ?? incoming.get("host") ?? "localhost:3000";
   const protocol = incoming.get("x-forwarded-proto") ?? (host.includes("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
-  const title = "KỌ́YA — Producer · Lagos / Worldwide";
-  const description = "Genre-fluid music production, vocal production and sonic direction from Lagos to the world.";
+  const title = "Soundchef — Artist Development & Executive Production";
+  const description = "Soundchef builds records into projects through artist sound development, sonic direction and executive production from The Kitchen, Lagos.";
 
   return {
     title,
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
-      images: [{ url: `${origin}/og.png`, width: 1200, height: 630, alt: "KỌ́YA — built in Lagos, made to travel" }],
+      images: [{ url: `${origin}/og.png`, width: 1200, height: 630, alt: "Soundchef — we build records into projects" }],
     },
     twitter: {
       card: "summary_large_image",
