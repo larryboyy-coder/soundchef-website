@@ -28,13 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
-      images: [{ url: `${origin}/soundchef-portrait.jpg`, width: 1080, height: 1080, alt: "Moses Igwe, Soundchef" }],
+      images: [{ url: `${origin}/og.png`, width: 1200, height: 630, alt: "Soundchef — Artist Sound Development and Executive Production" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${origin}/soundchef-portrait.jpg`],
+      images: [`${origin}/og.png`],
     },
   };
 }
