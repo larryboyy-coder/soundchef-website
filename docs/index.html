@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <title>Soundchef — Artist Development &amp; Executive Production</title>
+    <meta name="description" content="Soundchef builds records into projects through artist sound development, sonic direction and executive production from The Kitchen, Lagos." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Soundchef — Artist Development &amp; Executive Production" />
+    <meta property="og:description" content="We build records into projects." />
+    <meta property="og:image" content="https://larryboyy-coder.github.io/soundchef-website/og.png" />
+    <meta property="og:url" content="https://larryboyy-coder.github.io/soundchef-website/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="top">
+      <header class="clean-header">
+        <a class="brand" href="#top">Soundchef</a>
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="clean-nav">Menu</button>
+        <nav id="clean-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#work">What I do</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="intro-label" data-fade><i></i> THE KITCHEN · LAGOS</p>
+        <figure class="portrait" data-fade>
+          <img src="./soundchef-portrait.jpg" alt="Moses Igwe, Soundchef" />
+        </figure>
+        <h1 id="page-title" data-fade>Soundchef</h1>
+        <p class="intro-line" data-fade>Artist Sound Development + Executive Production.</p>
+        <p class="intro-statement" data-fade>We build records into projects.</p>
+        <div class="intro-links" data-fade>
+          <a class="primary-link" href="#contact">Project development</a>
+          <a href="https://www.instagram.com/prodbysoundchef/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        </div>
+      </section>
+
+      <section class="about" id="about" data-fade>
+        <p class="section-label">ABOUT</p>
+        <div>
+          <h2>Moses Igwe</h2>
+          <p>Producer. Lagos, Nigeria.</p>
+        </div>
+      </section>
+
+      <section class="work" id="work">
+        <p class="section-label" data-fade>WHAT I DO</p>
+        <div class="capability-list">
+          <article data-fade><span>01</span><h2>Artist Sound Development</h2></article>
+          <article data-fade><span>02</span><h2>Executive Production</h2></article>
+          <article data-fade><span>03</span><h2>Project Direction</h2></article>
+        </div>
+      </section>
+
+      <figure class="studio" data-fade>
+        <img src="./soundchef-studio.jpg" alt="Soundchef's studio at The Kitchen in Lagos" />
+        <figcaption><span>THE KITCHEN</span><span>LAGOS, NIGERIA</span></figcaption>
+      </figure>
+
+      <section class="contact" id="contact" data-fade>
+        <p class="section-label">PROJECT DEVELOPMENT</p>
+        <h2>Have a project?</h2>
+        <a href="https://www.instagram.com/prodbysoundchef/" target="_blank" rel="noreferrer">Contact Soundchef ↗</a>
+      </section>
+
+      <footer>
+        <a class="brand footer-brand" href="#top">Soundchef</a>
+        <p>The Kitchen · Lagos</p>
+        <a href="https://www.instagram.com/prodbysoundchef/" target="_blank" rel="noreferrer">@prodbysoundchef ↗</a>
+        <small>© 2026 Moses Igwe</small>
+      </footer>
+    </main>
+
+    <script>
+      const button = document.querySelector('.menu-button');
+      const nav = document.querySelector('#clean-nav');
+      button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!open));
+        button.textContent = open ? 'Menu' : 'Close';
+        nav.classList.toggle('open', !open);
+      });
+      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', 'false');
+        button.textContent = 'Menu';
+        nav.classList.remove('open');
+      }));
+
+      const items = [...document.querySelectorAll('[data-fade]')];
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach((item) => item.classList.add('shown'));
+      } else {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('shown'));
+        }, { threshold: 0.16 });
+        items.forEach((item) => observer.observe(item));
+      }
+    </script>
+  </body>
+</html>
